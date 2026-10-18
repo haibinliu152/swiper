@@ -50,6 +50,9 @@
 			}
 		};
 	}
+	var is_vaild = function (d) {
+		return d === undefined || d === null || d === NaN || d === Infinity || d === false;
+	}
 	String.prototype.toNumber = function () {
 		if (!this) {
 			return null;
@@ -1119,8 +1122,21 @@
 				}
 			}
 
+			function pause_slider() {
+				if (is_vaild(def_config.autoplay)) {
+					return;
+				}
+				$(document).on("visibilitychange",function(){
+					if(document.hidden){
+						play_slide(false)
+					}else{
+						play_slide(true)
+					}
+				})
+			}
+
 			function auto_play() {
-				if (def_config.autoplay === false) {
+				if (def_config.autoplay === false || def_config.autoplay === undefined) {
 					return;
 				}
 				var delay_time = 2000;
@@ -1418,6 +1434,7 @@
 			get_links();
 			init_nav();
 			auto_play();
+			pause_slider();
 			__init__touch();
 			return {
 				to: function () {

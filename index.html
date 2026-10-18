@@ -37,7 +37,7 @@
 				</div>
 			</div>
 			<div class="content-col">
-				<div class="content content-base" id="tag00">
+				<div class="content content-base-ignore" id="tag00">
 					<p>·SimSwiper 是一个开箱即用且轻量的轮播图插件，同时也包含丰富的，可配置的选项，迷你的体积，压缩版仅仅14kb，基本满足大部分开发需求。</p>
 					<p>·支持响应式布局，当窗口和元素的尺寸发生变化时，SimSwiper会自动重置布局,防止布局错乱,影响观感。</p>
 					<p>·支持移动端、IE10+触摸。兼容性强、体积小巧、配置简单、响应迅速的特点。</p>
@@ -83,9 +83,7 @@
 					<h4># 垂直方向</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							{
 							direction:"vertical"
-							}
 							<br>
 							改变为垂直方向的滚动, 默认为水平
 						</div>
@@ -106,13 +104,15 @@
 					<h4># 左右切换按钮</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							{
-							direction:"vertical",
-							key:false, 如果为true,按键盘左右就可以切换
+							navigator: {<br>
+							&nbsp;prev: "#prev03",<br>
+							&nbsp;next: "#next03",<br>
+							&nbsp;key: false,<br>
 							}
 							<br>
-							需要在html里面添加两个标签<br>
-							例如:<code>&lt;a id="next"&gt;Next&lt;/a&gt;<br>
+							gutter:number 间距 <br>
+							需添加两个标签<br>
+							例如:<br><code>&lt;a id="next"&gt;Next&lt;/a&gt;<br>
 							&lt;a id="prev">Prev&lt;/a&gt;</code>
 						</div>
 						<div class="col-2">
@@ -166,11 +166,9 @@
 					<h4># 无限循环</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							{<br>
-							&nbsp; loop:true ,// 默认为false<br>
-							}
+							loop:true,// 默认为false
 							<br>
-							设置为true后,可以向同一个方向无限切换<br>
+							设置为true后,可以向同一个方向无限切换
 							不会出现回弹效果
 						</div>
 						<div class="col-2">
@@ -193,10 +191,7 @@
 					<h4># 禁用GPU加速</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							{<br>
-							&nbsp; accelerate:true ,// 默认为false<br>
-							}
-							<br>
+							accelerate:true ,// 默认为false<br>
 							设置为true后,将启用position来替代,适合老版本浏览器<br>
 						</div>
 						<div class="col-2">
@@ -219,11 +214,7 @@
 					<h4># 关闭触摸</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							{<br>
-							&nbsp;disabvarouch:true,
-							<br>&nbsp;默认为false<br>
-							}
-							<br>
+							disabvarouch:true, <br>默认为false<br>
 							设置为true后,此时不能触摸滑动<br>
 						</div>
 						<div class="col-2">
@@ -246,10 +237,7 @@
 					<h4># 自动播放</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							{<br>
-							&nbsp;autoplay:boolean | number<br>
-							&nbsp;默认为false<br>
-							}<br>
+							autoplay:boolean | number<br>
 							如果设置为true,则每2秒播放一次<br>如果设置为数字,如1000<br>就表明一秒钟/1000毫秒播放一次<br>
 						</div>
 						<div class="col-2">
@@ -275,7 +263,7 @@
 							lazy: {<br>
 							&nbsp;enable: true,<br>
 							&nbsp;prop: "data-src"<br>
-							&nbsp;freeMode: true
+							&nbsp;freeMode: true<br>
 							}<br>
 							enable:boolean 开启开关 默认为false<br>
 							prop:string 原始图片地址 为src以外的任何名字<br>
@@ -350,8 +338,11 @@
 					<div class="base-layout">
 						<div class="col-1">
 							mouseWheel: boolean <br>
-							或者 mouseWheel: {reverse:boolean} <br>
-							默认为false <br>
+							或者<br>
+							mouseWheel: <br>{<br>
+							&nbsp;reverse:boolean 默认为false <br>
+							}
+							<br>
 							鼠标悬浮在滑动区域，滚轮上下切换 <br>
 						</div>
 						<div class="col-2">
@@ -380,7 +371,7 @@
 	<script type="text/javascript">
 		var pageInit = {
 			swiper01: function (el) {
-				new SimSwiper(el);
+				new SimSwiper(el, { autoplay: 800 });
 				return this;
 			},
 			swiper02: function (el) {
@@ -396,7 +387,7 @@
 						next: "#next03",
 						key: false,
 					},
-					gutter:120
+					gutter: 50
 				});
 				return this;
 			},
@@ -572,19 +563,20 @@
 				return this;
 			},
 		}
-		pageInit.swiper01("#swiper01")
-			.swiper02("#swiper02")
-			.swiper03("#swiper03")
-			.swiper04("#swiper04")
-			.swiper05("#swiper05")
-			.swiper06("#swiper06")
-			.swiper07("#swiper07")
-			.swiper08("#swiper08")
-			.swiper09("#swiper09")
-			.swiper10("#swiper10")
-			.swiper11("#swiper11")
-			.swiper12("#swiper12");
-		// 侧边栏导航高亮
+
+		var eventList = [pageInit.swiper01,
+		pageInit.swiper02,
+		pageInit.swiper03,
+		pageInit.swiper04,
+		pageInit.swiper05,
+		pageInit.swiper06,
+		pageInit.swiper07,
+		pageInit.swiper08,
+		pageInit.swiper09,
+		pageInit.swiper10,
+		pageInit.swiper11,
+		pageInit.swiper12
+		];
 		(function () {
 			var nav = document.querySelectorAll('.float > a');
 			var sections = [];
@@ -613,7 +605,6 @@
 						}
 					});
 				}, { rootMargin: '-20% 0px -60% 0px' });
-
 				sections.forEach(function (s) { observer.observe(s.el); });
 			}
 
@@ -624,6 +615,40 @@
 					if (link.getAttribute('href') === hash) link.classList.add('active');
 				});
 			}
+			// 懒加载
+			var contentList = null;
+			// 获取列表
+			contentList = Array.from(document.querySelectorAll(".content-base"));
+			if (contentList.length === 0) {
+				return;
+			}
+			function lazyLoad() {
+				var scrollTop = document.documentElement.scrollTop;
+				var bodyTop = window.innerHeight;
+				contentList.forEach(function (item, index) {
+					var selfHeight = item.clientHeight;
+					var selfTop = item.offsetTop;
+					if (selfTop - scrollTop < (bodyTop - selfHeight)) {
+						var name = item.lastElementChild.lastElementChild;
+						if (name) {
+							let id = name.lastElementChild.id;
+							if (id) {
+								eventList[index]("#" + id);
+								eventList.splice(index, 1);
+							}
+						}
+						contentList.splice(index, 1);
+					}
+				});
+				if (contentList.length <= 0) {
+					this.removeEventListener("scroll", lazyLoad);
+				}
+			}
+
+			window.onload = function () {
+				window.addEventListener("scroll", lazyLoad);
+				lazyLoad()
+			};
 		})();
 	</script>
 </body>
