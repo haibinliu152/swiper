@@ -371,7 +371,7 @@
 	<script type="text/javascript">
 		var pageInit = {
 			swiper01: function (el) {
-				new SimSwiper(el, { autoplay: 800 });
+				new SimSwiper(el, { autoplay: 4800 });
 				return this;
 			},
 			swiper02: function (el) {
@@ -564,7 +564,8 @@
 			},
 		}
 
-		var eventList = [pageInit.swiper01,
+		var eventList = [
+		pageInit.swiper01,
 		pageInit.swiper02,
 		pageInit.swiper03,
 		pageInit.swiper04,
@@ -644,7 +645,6 @@
 					this.removeEventListener("scroll", lazyLoad);
 				}
 			}
-
 			window.onload = function () {
 				window.addEventListener("scroll", lazyLoad);
 				lazyLoad()
