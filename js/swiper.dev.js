@@ -918,14 +918,20 @@
 			/** 触摸 - 已修复多点触控问题 */
 			var is_press = false;
 			var startx = 0;
+			var starty = 0; // 垂直于滑动方向的起始坐标，用于判断手势方向
+			var move_direction = null; // 手势主轴方向：main(与轮播同向) | cross(与轮播垂直)
 			var is_left = false;
 			var movex = 0;
-			var is_click = false;
+			var is_move = false;
 			var last_touch_time = 0;
 			var last_touch_pos = 0;
 			var flick_velocity = 0;
-			var all_links = []; // 获取滑块里面的a标签
 			var images = new Array();
+			var link_tag = null;
+			var stop_element = ["A", "IMG", "TEXT"];
+			function is_stop_element(el) {
+				return stop_element.indexOf(el.tagName) !== -1;
+			}
 			function __(e) {
 				if (e) {
 					e.stopPropagation();
@@ -1126,10 +1132,10 @@
 				if (is_vaild(def_config.autoplay)) {
 					return;
 				}
-				$(document).on("visibilitychange",function(){
-					if(document.hidden){
+				$(document).on("visibilitychange", function () {
+					if (document.hidden) {
 						play_slide(false)
-					}else{
+					} else {
 						play_slide(true)
 					}
 				})
@@ -1226,15 +1232,6 @@
 					e.preventDefault();
 				}
 			}
-			function get_links() {
-				swiper_items.each(function (e) {
-					var t_link = e;
-					var links = t_link.children;
-					if (links && links.length > 0) {
-						all_links.push(links);
-					}
-				});
-			}
 			function load_image(item, last) {
 				if ($(item).hasClass("swiper-slide-active")) {
 					return;
@@ -1264,56 +1261,48 @@
 					}
 				}
 			}
-			// 阻止a标签跳转
-			function prevent_link(prevent) {
-				if (all_links && all_links.length > 0) {
-					for (var i = 0; i < all_links.length; i++) {
-						var link = all_links[i];
-						if (link) {
-							for (var j = 0; j < link.length; j++) {
-								var _link = link[j];
-								if (_link && is_document(_link)) {
-									if (prevent) {
-										$(_link).on("click", pre_defalut);
-									} else {
-										$(_link).off("click", pre_defalut);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
+
 			// 触摸开始
 			function touch_start(e) {
 				if (e.type !== TOUCH_EVENT['down'] || (e.button && e.button !== 0)) {
 					return;
 				}
 				play_slide(false);
-				var tgName = e.target.tagName;
-				// 判断是否是touch事件
-				if (!def_config.is_mobile) {
-					if (tgName === "A" || tgName === "IMG") {
-						e.preventDefault();
-					};
-				}
-				e.stopPropagation();
+				link_tag = e.target;
 				var touch = def_config.is_mobile ? e.targetTouches[0] : e;
 				startx = touch[isVertical ? "clientY" : "clientX"];
+				starty = touch[isVertical ? "clientX" : "clientY"];
+				if (!def_config.is_mobile && is_stop_element(link_tag)) {
+					__(e);
+				}
+				move_direction = null;
 				is_press = true;
 				var b_el = def_config.is_mobile ? this : document;
 				$(b_el).on(TOUCH_EVENT["move"], function (e) {
 					touch_move(e);
 				});
-				is_click = false;
+				is_move = false;
+				link_tag_event(is_move, e.target);
 			}
 			var edge = 0;
 			function touch_move(e) {
-				__(e);
 				if (!is_press) {
 					return;
 				}
-				var x = def_config.is_mobile ? e.changedTouches[0][isVertical ? "clientY" : "clientX"] : e[isVertical ? "clientY" : "clientX"]; // 多点触控：找到与初始触点匹配的触点，如果找不到则忽略
+				e.stopPropagation();
+				var touch = def_config.is_mobile ? e.changedTouches[0] : e;
+				var x = touch[isVertical ? "clientY" : "clientX"];
+				var y = touch[isVertical ? "clientX" : "clientY"];
+				var dx = x - startx;
+				var dy = y - starty;
+				// 滑动方向判断：仅当拖动方向与轮播方向一致时才阻止默认行为，避免影响页面滚动
+				if (move_direction === null && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+					move_direction = Math.abs(dx) > Math.abs(dy) ? "main" : "cross";
+				}
+				if (!def_config.is_mobile || move_direction === "main") {
+					e.preventDefault();
+				}
+
 				movex = x - startx - endx;
 				_target.translate = movex;
 				var _now = (new Date()).getTime();
@@ -1327,8 +1316,8 @@
 				last_touch_pos = x;
 				is_left = (x - startx) < 0;
 				var max_translate = distance * (def_config.loop ? def_config.num : def_config.num - 1);
-				is_click = Math.abs(x - startx) >= 5;// 检测是否为点击
-				if (!is_click) {
+				is_move = Math.abs(x - startx) >= 5;// 检测是否为点击
+				if (!is_move) {
 					def_config.slide.addClass("swiper-drab");
 				}
 				var bound = 0;// 边界判定
@@ -1369,10 +1358,27 @@
 				}
 				var offset_x = (Math.abs(movex) - index * (distance)) * edge;
 				animate(-(movex - offset_x), 0);
+
+			}
+			// 处理A标签的点击事件
+			function link_tag_event(e, _e) {
+				if (is_document(_e)) {
+					if (_e.tagName === "A") {
+						var tag_a = $(_e);
+						if (!e) {
+							tag_a.off("click", __);
+						} else {
+							tag_a.on("click", __);
+						}
+					}
+				}
 			}
 			function touch_end(e) {
 				__(e);
-				prevent_link(is_click);
+				var e_target = e.target;
+				if (e_target === link_tag) {
+					link_tag_event(is_move, e_target);
+				}
 				def_config.slide.removeClass("swiper-drab");
 				if (!isHover) {
 					play_slide(true);
@@ -1422,16 +1428,21 @@
 				}
 			}
 			function __init__touch() {
-				var slider_el = $(el).children("." + def_config.slideClass);
+				var rootEl = $(el);
+				var slider_el = rootEl.children("." + def_config.slideClass);
 				if (!def_config.disabvarouch) {
+					var touch_action = isVertical ? "pan-x" : "pan-y";
+					rootEl.css({ touchAction: touch_action, msTouchAction: touch_action });
+					slider_el.css({ touchAction: touch_action, msTouchAction: touch_action });
 					slider_el.on(TOUCH_EVENT['down'], touch_start);
 					def_config.is_mobile ? slider_el.on(TOUCH_EVENT["up"], touch_end) : $(document).on(TOUCH_EVENT["up"], touch_end);
 					def_config.is_mobile ? slider_el.on(TOUCH_EVENT["cancel"], touch_end) : $(document).on(TOUCH_EVENT["cancel"], touch_end);
+				}else{
+					rootEl.addClass("swiper-no-touch");
 				}
 				set_postion();
 			}
 			__init__layout();
-			get_links();
 			init_nav();
 			auto_play();
 			pause_slider();
