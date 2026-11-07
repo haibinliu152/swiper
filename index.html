@@ -30,15 +30,15 @@
 					<a href="#tag06">禁用GPU加速</a>
 					<a href="#tag07">关闭触摸</a>
 					<a href="#tag08">自动播放</a>
-					<a href="#tag09">懒加载/惯性</a>
-					<a href="#tag10">过渡时间/动画</a>
+					<a href="#tag09">懒加载|惯性</a>
+					<a href="#tag10">过渡时间|动画</a>
 					<a href="#tag11">命名空间</a>
-					<a href="#tag12">鼠标滚轮控制</a>
+					<a href="#tag12">滚轮|键盘控制</a>
 				</div>
 			</div>
 			<div class="content-col">
 				<div class="content content-base-ignore" id="tag00">
-					<p>·SimSwiper 是一个开箱即用且轻量的轮播图插件，同时也包含丰富的，可配置的选项，迷你的体积，压缩版仅仅14kb，基本满足大部分开发需求。</p>
+					<p>·SimSwiper 是一个开箱即用且轻量的轮播图插件，同时也包含丰富的，可配置的选项，体积仅仅<b>6.5kb</b>，基本满足大部分网页轮播需求。</p>
 					<p>·支持响应式布局，当窗口和元素的尺寸发生变化时，SimSwiper会自动重置布局,防止布局错乱,影响观感。</p>
 					<p>·支持移动端、IE10+触摸。兼容性强、体积小巧、配置简单、响应迅速的特点。</p>
 				</div>
@@ -48,7 +48,7 @@
 						<div class="col-1">
 							new SimSwiper(el);<br>
 							参数<br>
-							#el:字符串:传入的最外层容器的id/class<span class="has">(需要保证唯一)</span>
+							el:字符串:传入的最外层容器的id/class<span class="has">(需要保证唯一)</span>
 							<br>默认开启触摸滑动,支持手机和PC端
 						</div>
 						<div class="col-2">
@@ -73,7 +73,7 @@
 									<div class="swiper-items color04">
 										<a href="https://cn.bing.com/" target="_blank">必应（超链接）</a>
 									</div>
-									<div class="swiper-items color05">5</div>
+									<div class="swiper-items color05"><button onclick="showMsg('点击了按钮')">  点击提示 </button></div>
 								</div>
 							</div>
 						</div>
@@ -369,6 +369,9 @@
 	</div>
 
 	<script type="text/javascript">
+		function showMsg(msg){
+			alert(msg);
+		}
 		var pageInit = {
 			swiper01: function (el) {
 				new SimSwiper(el, { autoplay: 4800 });
@@ -409,8 +412,7 @@
 				new SimSwiper(el, {
 					navigator: {
 						prev: "#prev05",// 前进后退按钮
-						next: "#next05",
-						key: true,
+						next: "#next05"
 					},
 					pagination: {
 						el: "#pagination05",
@@ -456,8 +458,7 @@
 				new SimSwiper(el, {
 					navigator: {
 						prev: "#prev08",// 前进后退按钮
-						next: "#next08",
-						key: false,
+						next: "#next08"
 					},
 					pagination: {
 						el: "#pagination08",

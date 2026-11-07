@@ -17,7 +17,11 @@
     --radius-sm: 8px;
     --transition: 0.2s ease;
 }
-
+form{
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
 /* === Base === */
 html {
     scroll-behavior: smooth;

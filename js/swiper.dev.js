@@ -38,8 +38,7 @@
 			}
 		}
 	}
-	// 节流
-	function throttle(func, delay) {
+	function throttle(func, delay) {// 节流
 		var lastTime = 0;
 		return function () {
 			var args = arguments;
@@ -48,7 +47,7 @@
 				func.apply(this, args);
 				lastTime = now;
 			}
-		};
+		}
 	}
 	var is_vaild = function (d) {
 		return d === undefined || d === null || d === NaN || d === Infinity || d === false;
@@ -74,7 +73,7 @@
 			i++;
 		}
 		if (numStr) {
-			return Number(numStr)
+			return Number(numStr)|null
 		}
 	}
 	var is_json = function (o) {
@@ -109,7 +108,6 @@
 		var args = arguments;
 		if (args.length < 1) { return null; }
 		if (Object.assign === undefined) {
-			var result = {};
 			'use strict';
 			if (target == null) { throw new TypeError('Cannot convert undefined or null to object'); }
 			target = Object(target);
@@ -269,8 +267,7 @@
 				return undefined;
 			},
 			has: function (func1, func2) {
-				// 判断当前元素是否存在
-				if (is_function(func1)) {
+				if (is_function(func1)) { // 判断当前元素是否存在
 					if (is_array(this.$el)) {
 						if (this.$el.length > 0) {
 							func1.call(this.$el, []);
@@ -928,7 +925,7 @@
 			var flick_velocity = 0;
 			var images = new Array();
 			var link_tag = null;
-			var stop_element = ["A", "IMG", "TEXT"];
+			var stop_element = ["A", "IMG", "TEXT","BUTTON"];
 			function is_stop_element(el) {
 				return stop_element.indexOf(el.tagName) !== -1;
 			}
@@ -1095,7 +1092,6 @@
 			function init_nav() {
 				if (object_contains(def_config, "navigator")) {
 					var imdate = def_config.duration <= 300;
-					var _throttle = null;
 					if (object_contains(def_config.navigator, "next")) {
 						$(def_config.navigator.next).on("click", imdate ? next : throttle(next, def_config.duration));
 					}
