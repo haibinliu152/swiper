@@ -472,14 +472,19 @@
 			},
 			swiper09: function (el) {
 				var i = 1;
-				var max = 23;
+				var orgin = 'https://ossweb-img.qq.com/upload/adw/image/1/'
+				var imgArr = ['20261105/9a3622f48542af5a7a4bee28212a8f9b.jpeg','20261026/ac3b8ec7a9971655ab296fab236bbbb9.jpeg'
+				,'20261026/178280e91c8b1c41c2db889fe82f0a8e.jpeg','20261105/4e0459467a3a844e8fcf3595ca9ef636.jpeg',
+				'20261105/102071abe848ef2c7d956ff148b76bd5.jpeg','20261105/13b180f06b6f3769c7a11cde9cfceb75.jpeg',
+			'20260930/db98400cbf32d3aee8b09758ddf62438.jpeg'];
+				var max = imgArr.length;
 				var prop = "data-src";
 				var vm = document.createDocumentFragment();
 				for (; i <= max; i++) {
 					var node = document.createElement("div");
 					node.className = "pic-items swiper-items";
 					var img = document.createElement("img");
-					img.setAttribute(prop, "img/" + i + ".jpg");
+					img.setAttribute(prop, orgin + imgArr[i-1]);
 					node.appendChild(img);
 					vm.appendChild(node);
 				}
@@ -497,6 +502,7 @@
 					pagination: "#pagination09",
 					autoplay: false,
 					loop: true,
+					gutter:0,
 					wrapperClass: "pic-wrapper",
 					itemsClass: "pic-items",
 					slideClass: "pic-slider",

@@ -328,7 +328,7 @@ code {
 }
 
 #swiper09 {
-    height: min-400px;
+    height: 400px;
     background-color: #1E293B;
     border-radius: var(--radius-sm);
     overflow: hidden;
