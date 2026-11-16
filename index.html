@@ -73,7 +73,8 @@
 									<div class="swiper-items color04">
 										<a href="https://cn.bing.com/" target="_blank">必应（超链接）</a>
 									</div>
-									<div class="swiper-items color05"><button onclick="showMsg('点击了按钮')">  点击提示 </button></div>
+									<div class="swiper-items color05"><button onclick="showMsg('点击了按钮')"> 点击提示 </button>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -369,7 +370,7 @@
 	</div>
 
 	<script type="text/javascript">
-		function showMsg(msg){
+		function showMsg(msg) {
 			alert(msg);
 		}
 		var pageInit = {
@@ -473,10 +474,10 @@
 			swiper09: function (el) {
 				var i = 1;
 				var orgin = 'https://ossweb-img.qq.com/upload/adw/image/1/'
-				var imgArr = ['20261105/9a3622f48542af5a7a4bee28212a8f9b.jpeg','20261026/ac3b8ec7a9971655ab296fab236bbbb9.jpeg'
-				,'20261026/178280e91c8b1c41c2db889fe82f0a8e.jpeg','20261105/4e0459467a3a844e8fcf3595ca9ef636.jpeg',
-				'20261105/102071abe848ef2c7d956ff148b76bd5.jpeg','20261105/13b180f06b6f3769c7a11cde9cfceb75.jpeg',
-			'20260930/db98400cbf32d3aee8b09758ddf62438.jpeg'];
+				var imgArr = ['20261105/9a3622f48542af5a7a4bee28212a8f9b.jpeg', '20261026/ac3b8ec7a9971655ab296fab236bbbb9.jpeg'
+					, '20261026/178280e91c8b1c41c2db889fe82f0a8e.jpeg', '20261105/4e0459467a3a844e8fcf3595ca9ef636.jpeg',
+					'20261105/102071abe848ef2c7d956ff148b76bd5.jpeg', '20261105/13b180f06b6f3769c7a11cde9cfceb75.jpeg',
+					'20260930/db98400cbf32d3aee8b09758ddf62438.jpeg'];
 				var max = imgArr.length;
 				var prop = "data-src";
 				var vm = document.createDocumentFragment();
@@ -484,7 +485,7 @@
 					var node = document.createElement("div");
 					node.className = "pic-items swiper-items";
 					var img = document.createElement("img");
-					img.setAttribute(prop, orgin + imgArr[i-1]);
+					img.setAttribute(prop, orgin + imgArr[i - 1]);
 					node.appendChild(img);
 					vm.appendChild(node);
 				}
@@ -502,7 +503,7 @@
 					pagination: "#pagination09",
 					autoplay: false,
 					loop: true,
-					gutter:0,
+					gutter: 0,
 					wrapperClass: "pic-wrapper",
 					itemsClass: "pic-items",
 					slideClass: "pic-slider",
@@ -572,20 +573,31 @@
 		}
 
 		var eventList = [
-		pageInit.swiper01,
-		pageInit.swiper02,
-		pageInit.swiper03,
-		pageInit.swiper04,
-		pageInit.swiper05,
-		pageInit.swiper06,
-		pageInit.swiper07,
-		pageInit.swiper08,
-		pageInit.swiper09,
-		pageInit.swiper10,
-		pageInit.swiper11,
-		pageInit.swiper12
+			pageInit.swiper01,
+			pageInit.swiper02,
+			pageInit.swiper03,
+			pageInit.swiper04,
+			pageInit.swiper05,
+			pageInit.swiper06,
+			pageInit.swiper07,
+			pageInit.swiper08,
+			pageInit.swiper09,
+			pageInit.swiper10,
+			pageInit.swiper11,
+			pageInit.swiper12
 		];
-		(function () {
+		var hasForEach = (NodeList.prototype.forEach !== undefined);
+		if (!hasForEach) {
+			NodeList.__proto__.forEach = Array.prototype.forEach;
+			Array.__proto__.from = function (NodeList) {
+				var _ = [];
+				for (var i = 0; i < NodeList.length; i++) {
+					_.push(NodeList[i]);
+				}
+				return _;
+			};
+		};
+		window.onload = function () {
 			var nav = document.querySelectorAll('.float > a');
 			var sections = [];
 			nav.forEach(function (link) {
@@ -625,38 +637,39 @@
 			}
 			// 懒加载
 			var contentList = null;
+			var nodes = document.querySelectorAll(".content-base");
 			// 获取列表
-			contentList = Array.from(document.querySelectorAll(".content-base"));
+
+			contentList = Array.from(nodes);
 			if (contentList.length === 0) {
 				return;
 			}
 			function lazyLoad() {
 				var scrollTop = document.documentElement.scrollTop;
-				var bodyTop = window.innerHeight;
+				var winTop = window.innerHeight;
 				contentList.forEach(function (item, index) {
 					var selfHeight = item.clientHeight;
-					var selfTop = item.offsetTop;
-					if (selfTop - scrollTop < (bodyTop - selfHeight)) {
+					var selfOffsetTop = item.offsetTop;
+					var isShow = selfOffsetTop - scrollTop < (winTop - selfHeight);
+					if (isShow) {
 						var name = item.lastElementChild.lastElementChild;
 						if (name) {
 							let id = name.lastElementChild.id;
 							if (id) {
 								eventList[index]("#" + id);
 								eventList.splice(index, 1);
+								contentList.splice(index, 1);
 							}
 						}
-						contentList.splice(index, 1);
 					}
 				});
-				if (contentList.length <= 0) {
+				if (contentList.length === 0) {
 					this.removeEventListener("scroll", lazyLoad);
 				}
 			}
-			window.onload = function () {
-				window.addEventListener("scroll", lazyLoad);
-				lazyLoad()
-			};
-		})();
+			window.addEventListener("scroll", lazyLoad);
+			lazyLoad();
+		};
 	</script>
 </body>
 
