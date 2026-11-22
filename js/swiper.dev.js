@@ -917,6 +917,7 @@
 			var startx = 0;
 			var starty = 0; // 垂直于滑动方向的起始坐标，用于判断手势方向
 			var move_direction = null; // 手势主轴方向：main(与轮播同向) | cross(与轮播垂直)
+			var track_id = null; // 当前主触摸点标识，用于忽略多点触控中的其他手指
 			var is_left = false;
 			var movex = 0;
 			var is_move = false;
@@ -1263,9 +1264,14 @@
 				if (e.type !== TOUCH_EVENT['down'] || (e.button && e.button !== 0)) {
 					return;
 				}
+				// 多点触控：已有主触摸点在拖动时，忽略后续按下的手指
+				if (is_press) {
+					return;
+				}
 				play_slide(false);
 				link_tag = e.target;
 				var touch = def_config.is_mobile ? e.targetTouches[0] : e;
+				track_id = (def_config.is_mobile && touch) ? touch.identifier : null;
 				startx = touch[isVertical ? "clientY" : "clientX"];
 				starty = touch[isVertical ? "clientX" : "clientY"];
 				if (!def_config.is_mobile && is_stop_element(link_tag)) {
@@ -1286,7 +1292,29 @@
 					return;
 				}
 				e.stopPropagation();
-				var touch = def_config.is_mobile ? e.changedTouches[0] : e;
+				var touch = null;
+				if (def_config.is_mobile) {
+					// 多点触控：只跟踪主触摸点，避免其他手指干扰
+					var touches = e.touches || e.targetTouches || e.changedTouches;
+					if (track_id !== null && track_id !== undefined) {
+						for (var _i = 0; _i < touches.length; _i++) {
+							if (touches[_i].identifier === track_id) {
+								touch = touches[_i];
+								break;
+							}
+						}
+						if (!touch) {
+							return;
+						}
+					} else if (touches.length > 0) {
+						touch = touches[0];
+					}
+				} else {
+					touch = e;
+				}
+				if (!touch) {
+					return;
+				}
 				var x = touch[isVertical ? "clientY" : "clientX"];
 				var y = touch[isVertical ? "clientX" : "clientY"];
 				var dx = x - startx;
@@ -1370,6 +1398,21 @@
 				}
 			}
 			function touch_end(e) {
+				if (def_config.is_mobile && e.type === TOUCH_EVENT['up'] && track_id !== null && track_id !== undefined) {
+					// 多点触控：只有主触摸点抬起时才结束拖动
+					var _ended = false;
+					var _changed = e.changedTouches;
+					for (var _i = 0; _i < _changed.length; _i++) {
+						if (_changed[_i].identifier === track_id) {
+							_ended = true;
+							break;
+						}
+					}
+					if (!_ended) {
+						return;
+					}
+				}
+				track_id = null;
 				__(e);
 				var e_target = e.target;
 				if (e_target === link_tag) {

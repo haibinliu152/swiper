@@ -114,7 +114,7 @@
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    /* writing-mode: vertical-lr; */
+    writing-mode: vertical-lr;
     min-width: 24px;
 }
 
