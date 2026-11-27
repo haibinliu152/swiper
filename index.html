@@ -10,7 +10,7 @@
 	<link rel="short icon" href="img/logo.ico" />
 	<link rel="stylesheet" type="text/css" href="css/swiper.min.css" />
 	<link rel="stylesheet" type="text/css" href="css/style.css" />
-	<script type="text/javascript" src="js/swiper.min.js"></script>
+	<script type="text/javascript" src="js/swiper.dev.js"></script>
 </head>
 
 <body>
@@ -588,30 +588,50 @@
 		];
 		var hasForEach = (NodeList.prototype.forEach !== undefined);
 		if (!hasForEach) {
-			NodeList.__proto__.forEach = Array.prototype.forEach;
-			Array.__proto__.from = function (NodeList) {
-				var _ = [];
-				for (var i = 0; i < NodeList.length; i++) {
-					_.push(NodeList[i]);
-				}
-				return _;
-			};
+			try {
+				NodeList.__proto__.forEach = Array.prototype.forEach;
+				Array.__proto__.from = function (NodeList) {
+					var _ = [];
+					for (var i = 0; i < NodeList.length; i++) {
+						_.push(NodeList[i]);
+					}
+					return _;
+				};
+			} catch (e) {
+				NodeList.prototype.forEach = function (callback) {
+					for (var i = 0; i < this.length; i++) {
+						callback.call(this[i], this[i], i, this);
+					}
+				};
+				Array.from = function (NodeList) {
+					var __arr = [];
+					for (var i = 0; i < NodeList.length; i++) {
+						__arr.push(NodeList[i]);
+					}
+					return __arr;
+				};
+			}
 		};
 		window.onload = function () {
 			var nav = document.querySelectorAll('.float > a');
 			var sections = [];
+			
 			nav.forEach(function (link) {
-				var id = link.getAttribute('href');
-				var el = document.querySelector(id);
-				if (el) sections.push({ link: link, el: el });
+				if (link) {
+					var id = link.getAttribute('href');
+					var el = document.querySelector(id);
+					if (el) sections.push({ link: link, el: el });
+				}
 			});
 
 			// 点击高亮
 			nav.forEach(function (link) {
-				link.addEventListener('click', function () {
-					nav.forEach(function (a) { a.classList.remove('active'); });
-					link.classList.add('active');
-				});
+				if (link) {
+					link.addEventListener('click', function () {
+						nav.forEach(function (a) { a.classList.remove('active'); });
+						link.classList.add('active');
+					});
+				}
 			});
 
 			// 滚动监听，自动切换高亮
@@ -654,7 +674,7 @@
 					if (isShow) {
 						var name = item.lastElementChild.lastElementChild;
 						if (name) {
-							let id = name.lastElementChild.id;
+							var id = name.lastElementChild.id;
 							if (id) {
 								eventList[index]("#" + id);
 								eventList.splice(index, 1);
