@@ -1,12 +1,12 @@
 (function (t, e) {
 	"use strict";
 	if (t) {
-		void 0 === t.__proto__ ? (t.SimSwiper = e, SimSwiper) : "undefined" != typeof module ? module.exports = e :
-			t.__proto__.SimSwiper = e
+		void 0 === t.prototype ? (t.SimSwiper = e, SimSwiper) : "undefined" != typeof module ? module.exports = e :
+			t.prototype.SimSwiper = e
 	} else {
 		SimSwiper = e;
 	}
-	SimSwiper.__proto__.$ = e(null, null, true);
+	SimSwiper.prototype.$ = e(null, null, true);
 })(this, function (el, conf, ext) {
 	var ID_VERSION = "ID.VERSION." + new Date().getMilliseconds() + "" + parseInt(Math.random() * 10000);
 	var object_contains = function (obj, key) {
@@ -995,9 +995,7 @@
 					var sel_item = swiper_items.$el[_ridx];
 					var isLast = _ridx === 0;
 					if (def_config.lazy && (def_config.lazy.enable === true || def_config.lazy.enable === undefined)) {
-						if (msie === -1) {
-							load_image(sel_item, isLast);
-						}
+						load_image(sel_item, isLast);
 					}
 					return _ridx;
 				}
@@ -1229,16 +1227,18 @@
 					e.preventDefault();
 				}
 			}
+			var active_class_name = "swiper-slide-active";
 			function load_image(item, last) {
-				if ($(item).hasClass("swiper-slide-active")) {
+				if ($(item).hasClass(active_class_name)) {
 					return;
 				} else {
-					$(item).addClass("swiper-slide-active");
+					$(item).addClass(active_class_name);
 				}
+				
 				images.push(item.getElementsByTagName("img"));
 				if (last && def_config.loop) {
 					images.push(swiper_items.$el[def_config.num].getElementsByTagName("img"));
-					$(swiper_items.$el[def_config.num]).addClass("swiper-slide-active");
+					$(swiper_items.$el[def_config.num]).addClass(active_class_name);
 				}
 				if (images && images.length > 0) {
 					var prop = def_config.lazy && def_config.lazy.prop ? def_config.lazy.prop : "data-src";

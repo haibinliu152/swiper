@@ -10,7 +10,7 @@
 	<link rel="short icon" href="img/logo.ico" />
 	<link rel="stylesheet" type="text/css" href="css/swiper.min.css" />
 	<link rel="stylesheet" type="text/css" href="css/style.css" />
-	<script type="text/javascript" src="js/swiper.dev.js"></script>
+	<script type="text/javascript" src="js/swiper.min.js"></script>
 </head>
 
 <body>
@@ -38,7 +38,7 @@
 			</div>
 			<div class="content-col">
 				<div class="content content-base-ignore" id="tag00">
-					<p>·SimSwiper 是一个开箱即用且轻量的轮播图插件，同时也包含丰富的，可配置的选项，体积仅仅<b>6.5kb</b>，基本满足大部分网页轮播需求。</p>
+					<p>·SimSwiper 是一个开箱即用且轻量的轮播图插件，同时也包含丰富的，可配置的选项，体积仅仅<b>16.5kb</b>，基本满足大部分网页轮播需求。</p>
 					<p>·支持响应式布局，当窗口和元素的尺寸发生变化时，SimSwiper会自动重置布局,防止布局错乱,影响观感。</p>
 					<p>·支持移动端、IE10+触摸。兼容性强、体积小巧、配置简单、响应迅速的特点。</p>
 				</div>
@@ -391,7 +391,7 @@
 						next: "#next03",
 						key: false,
 					},
-					gutter: 50
+					gutter: 10
 				});
 				return this;
 			},
@@ -522,7 +522,7 @@
 						key: false,
 					},
 					duration: 600,
-					ease: "ease-in-out",
+					ease: "cubic-bezier(0.68, -0.55, 0.27, 1.55)",
 					pagination: {
 						el: "#pagination10",
 						click: false
@@ -615,7 +615,7 @@
 		window.onload = function () {
 			var nav = document.querySelectorAll('.float > a');
 			var sections = [];
-			
+
 			nav.forEach(function (link) {
 				if (link) {
 					var id = link.getAttribute('href');

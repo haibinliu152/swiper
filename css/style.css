@@ -323,20 +323,30 @@ code {
 #swiper01 {
     width: 100%;
     min-height: 200px;
-    height: 100%;
+    height: 204px;
 }
-
+#swiper02 {
+    height: 304px;
+}
 #swiper03 {
-    height: 100%;
+    height: 268px;
+}
+#swiper04 {
+    height: 280px;
+}
+#swiper05,#swiper06,#swiper07 {
+    height: 320px;
 }
 
-#swiper09 {
+#swiper09 ,#swiper08{
     height: 400px;
     background-color: #1E293B;
     border-radius: var(--radius-sm);
     overflow: hidden;
 }
-
+#swiper12{
+    height: 320px;
+}
 /* === Footer === */
 .footer {
     text-align: center;
