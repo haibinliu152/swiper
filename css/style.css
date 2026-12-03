@@ -17,11 +17,13 @@
     --radius-sm: 8px;
     --transition: 0.2s ease;
 }
-form{
+
+form {
     display: flex;
     flex-direction: row;
     gap: 12px;
 }
+
 /* === Base === */
 html {
     scroll-behavior: smooth;
@@ -317,36 +319,66 @@ code {
     letter-spacing: 2px;
     align-items: center;
 }
+
 .swiper-container {
     height: 100%;
 }
+
 #swiper01 {
     width: 100%;
     min-height: 200px;
     height: 204px;
 }
+
 #swiper02 {
     height: 304px;
 }
+
 #swiper03 {
     height: 268px;
 }
+
 #swiper04 {
     height: 280px;
 }
-#swiper05,#swiper06,#swiper07 {
+
+#swiper05,
+#swiper06,
+#swiper07 {
     height: 320px;
 }
 
-#swiper09 ,#swiper08{
+#swiper09,
+#swiper08 {
     height: 400px;
     background-color: #1E293B;
     border-radius: var(--radius-sm);
     overflow: hidden;
 }
-#swiper12{
+
+#swiper12,
+#swiper13 {
     height: 320px;
 }
+
+button {
+    background-color: var(--primary);
+    color: var(--bg);
+    outline: none;
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 5px 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--primary-light);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
 /* === Footer === */
 .footer {
     text-align: center;

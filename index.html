@@ -7,7 +7,7 @@
 	<meta name="def-grey" content="false" />
 	<meta http-equiv="X-UA-Compatible" content="edge" />
 	<meta name="viewport" content="initial-scale=1, minimum-scale=1, maximum-scale=1.0, user-scalable=no" />
-	<link rel="short icon" href="img/logo.ico" />
+	<link rel="short icon" href="img/duck.ico" />
 	<link rel="stylesheet" type="text/css" href="css/swiper.min.css" />
 	<link rel="stylesheet" type="text/css" href="css/style.css" />
 	<script type="text/javascript" src="js/swiper.min.js"></script>
@@ -34,6 +34,7 @@
 					<a href="#tag10">过渡时间|动画</a>
 					<a href="#tag11">命名空间</a>
 					<a href="#tag12">滚轮|键盘控制</a>
+					<a href="#tag13">暴漏方法</a>
 				</div>
 			</div>
 			<div class="content-col">
@@ -360,6 +361,71 @@
 						</div>
 					</div>
 				</div>
+				<div class="content content-base" id="tag13">
+					<h4># 暴漏方法</h4>
+					<div class="base-layout">
+						<div class="col-1">
+							暴漏方法<br>
+							var ins = new SimSwiper("#swiper13");
+							<table border="1" cellspacing="0" cellpadding="0">
+								<tr>
+									<td>方法</td>
+									<td>描述</td>
+									<td>参数</td>
+								</tr>
+								<tr>
+									<td>ins.next()</td>
+									<td>下一张</td>
+									<td>无</td>
+								</tr>
+								<tr>
+									<td>ins.prev()</td>
+									<td>上一张</td>
+									<td>无</td>
+								</tr>
+								<tr>
+									<td>ins.play()</td>
+									<td>自动播放</td>
+									<td>无</td>
+								</tr>
+								<tr>
+									<td>ins.stop()</td>
+									<td>停止自动播放</td>
+									<td>无</td>
+								</tr>
+								<tr>
+									<td>ins.slideTo(i)</td>
+									<td>切换到第i张 i从1开始计数</td>
+									<td>i:number</td>
+								</tr>
+								<footer class="has">自动播放手动方法会覆盖配置</footer>
+							</table>
+							</table>
+						</div>
+						<div class="col-2">
+							<div id="swiper13" class="swiper-container">
+								<div class="swiper-wrapper">
+									<div class="swiper-items color01">1</div>
+									<div class="swiper-items color02">2</div>
+									<div class="swiper-items color03">3</div>
+									<div class="swiper-items color04">4</div>
+									<div class="swiper-items color05">5</div>
+								</div>
+							</div>
+							<button id="my-button02">上一张</button>
+							<button id="my-button01">下一张</button>
+							&nbsp;&nbsp;&nbsp;
+							<b>
+								<label for="chk_auto_play" style="vertical-align: middle;">自动播放
+									<input type="checkbox" style="vertical-align: middle;" id="chk_auto_play" />
+								</label>
+							</b>
+							&nbsp;&nbsp;&nbsp;
+							<button class="jumbtn">第二张</button>
+							<button class="jumbtn">第四章</button>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -373,6 +439,7 @@
 		function showMsg(msg) {
 			alert(msg);
 		}
+		var instance_swiper13 = null;
 		var pageInit = {
 			swiper01: function (el) {
 				new SimSwiper(el, { autoplay: 4800 });
@@ -570,6 +637,31 @@
 				});
 				return this;
 			},
+			swiper13: function (el) {
+				instance_swiper13 = new SimSwiper(el, {
+					loop: true
+				});
+				document.getElementById("my-button01").onclick = function () {
+					instance_swiper13.next();
+				};
+				document.getElementById("my-button02").onclick = function () {
+					instance_swiper13.prev();
+				};
+				document.getElementById("chk_auto_play").onchange = function (e) {
+					if (this.checked) {
+						instance_swiper13.play();
+					} else {
+						instance_swiper13.stop();
+					}
+				};
+				document.getElementsByClassName("jumbtn")[0].onclick = function () {
+					instance_swiper13.slideTo(1);
+				};
+				document.getElementsByClassName("jumbtn")[1].onclick = function () {
+					instance_swiper13.slideTo(4);
+				};
+				return this;
+			},
 		}
 
 		var eventList = [
@@ -584,7 +676,8 @@
 			pageInit.swiper09,
 			pageInit.swiper10,
 			pageInit.swiper11,
-			pageInit.swiper12
+			pageInit.swiper12,
+			pageInit.swiper13
 		];
 		var hasForEach = (NodeList.prototype.forEach !== undefined);
 		if (!hasForEach) {
@@ -615,7 +708,6 @@
 		window.onload = function () {
 			var nav = document.querySelectorAll('.float > a');
 			var sections = [];
-
 			nav.forEach(function (link) {
 				if (link) {
 					var id = link.getAttribute('href');
@@ -672,9 +764,9 @@
 					var selfOffsetTop = item.offsetTop;
 					var isShow = selfOffsetTop - scrollTop < (winTop - selfHeight);
 					if (isShow) {
-						var name = item.lastElementChild.lastElementChild;
-						if (name) {
-							var id = name.lastElementChild.id;
+						var child = item.lastElementChild.lastElementChild;
+						if (child) {
+							var id = child.firstElementChild.id;
 							if (id) {
 								eventList[index]("#" + id);
 								eventList.splice(index, 1);
