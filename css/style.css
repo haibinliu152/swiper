@@ -48,8 +48,9 @@ body {
     height: 56px;
     top: 0;
     left: 0;
-    color: #fff;
-    background: linear-gradient(135deg, #4F46E5 0%, #6366F1 40%, #7C3AED 100%);
+    color: #272727;
+    background: #ffffff61;
+    /* background-image: linear-gradient(135deg, #4e46e574 0%, #6365f183 40%, #7c3aed7d 100%); */
     text-align: center;
     font-weight: 700;
     font-size: 18px;
@@ -57,7 +58,7 @@ body {
     z-index: 999;
     box-shadow: 0 2px 16px rgba(79, 70, 229, 0.3);
     letter-spacing: 3px;
-    backdrop-filter: blur(18px);
+    backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(18px);
 }
 

@@ -1508,8 +1508,10 @@
 				},
 				slideTo:function(i){
 					if(isNumber(i) && i >= 0 && i < def_config.num){
+						i = parseInt(i);
 						animate(i * distance, def_config.duration, def_config.ease,function(){
-							 index=i
+							 index=i;
+							 set_postion();
 						});
 					}
 				}
@@ -1535,14 +1537,7 @@
 		prev:function() {
 			inits._prev();
 		},
-		play:function() {
-			inits.play_slide(true,true);
-		},
-		stop:function() {
-			inits._play_slide(false,true);
-		},
 		slideTo:function(i){
-
 			inits.slideTo(i-1);
 		}
 	};

@@ -15,14 +15,14 @@
 
 <body>
 	<div class="to-header">
-		轻量轮播图
+		轻量轮播图插件 SimSwiper
 	</div>
 	<div class="app">
 		<div class="main">
 			<div class="left-aside">
 				<div class="float">
 					<a href="#tag00">介绍</a>
-					<a href="#tag01">普通配置</a>
+					<a href="#tag01">默认配置</a>
 					<a href="#tag02">垂直方向</a>
 					<a href="#tag03">左右切换按钮</a>
 					<a href="#tag04">导航点</a>
@@ -365,12 +365,12 @@
 					<h4># 暴漏方法</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							暴漏方法<br>
+							实例对象<br>
 							var ins = new SimSwiper("#swiper13");
 							<table border="1" cellspacing="0" cellpadding="0">
 								<tr>
-									<td>方法</td>
-									<td>描述</td>
+									<td>暴漏方法</td>
+									<td>功能作用</td>
 									<td>参数</td>
 								</tr>
 								<tr>
@@ -384,21 +384,10 @@
 									<td>无</td>
 								</tr>
 								<tr>
-									<td>ins.play()</td>
-									<td>自动播放</td>
-									<td>无</td>
-								</tr>
-								<tr>
-									<td>ins.stop()</td>
-									<td>停止自动播放</td>
-									<td>无</td>
-								</tr>
-								<tr>
 									<td>ins.slideTo(i)</td>
 									<td>切换到第i张 i从1开始计数</td>
 									<td>i:number</td>
 								</tr>
-								<footer class="has">自动播放手动方法会覆盖配置</footer>
 							</table>
 							</table>
 						</div>
@@ -414,15 +403,10 @@
 							</div>
 							<button id="my-button02">上一张</button>
 							<button id="my-button01">下一张</button>
-							&nbsp;&nbsp;&nbsp;
-							<b>
-								<label for="chk_auto_play" style="vertical-align: middle;">自动播放
-									<input type="checkbox" style="vertical-align: middle;" id="chk_auto_play" />
-								</label>
-							</b>
-							&nbsp;&nbsp;&nbsp;
-							<button class="jumbtn">第二张</button>
+							<button class="jumbtn">第一张</button>
 							<button class="jumbtn">第四章</button>
+							<input type="range" style="vertical-align: middle;" id="range" title="拖动改变进度" value="1" min="1" max="5" step="1" />
+							<label for="range" id="range-label">1</label>
 						</div>
 					</div>
 				</div>
@@ -647,18 +631,16 @@
 				document.getElementById("my-button02").onclick = function () {
 					instance_swiper13.prev();
 				};
-				document.getElementById("chk_auto_play").onchange = function (e) {
-					if (this.checked) {
-						instance_swiper13.play();
-					} else {
-						instance_swiper13.stop();
-					}
-				};
 				document.getElementsByClassName("jumbtn")[0].onclick = function () {
 					instance_swiper13.slideTo(1);
 				};
 				document.getElementsByClassName("jumbtn")[1].onclick = function () {
 					instance_swiper13.slideTo(4);
+				};
+				var label = document.getElementById("range-label");
+				document.getElementById("range").oninput = function () {
+					instance_swiper13.slideTo(Number(this.value));
+					label.innerText = this.value;
 				};
 				return this;
 			},
