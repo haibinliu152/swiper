@@ -240,7 +240,6 @@
 		var g = {
 			enableReactModel: false,
 			$el: _el,
-			events: [],
 			id: null,
 			setId: function (id) {
 				if (id) {
@@ -930,12 +929,9 @@
 			var last_touch_pos = 0;
 			var flick_velocity = 0;
 			var images = new Array();
-			var link_tag = null;
+			var edge = 0;
 			var stop_element = ["A", "IMG", "TEXT", "BUTTON"];
 			var active_class_name = "swiper-slide-active";
-			function is_stop_element(el) {
-				return stop_element.indexOf(el.tagName) !== -1;
-			}
 			function __(e) {
 				if (e) {
 					e.stopPropagation();
@@ -1230,10 +1226,7 @@
 				return i;
 			}
 			function pre_defalut(e) {
-				e.stopPropagation();
-				if ((!def_config.is_mobile && e) || isVertical) {
-					e.preventDefault();
-				}
+				__(e);
 			}
 
 			function load_image(item, last) {
@@ -1242,7 +1235,6 @@
 				} else {
 					$(item).addClass(active_class_name);
 				}
-
 				images.push(item.getElementsByTagName("img"));
 				if (last && def_config.loop) {
 					images.push(swiper_items.$el[def_config.num].getElementsByTagName("img"));
@@ -1276,12 +1268,11 @@
 					return;
 				}
 				play_slide(false);
-				link_tag = e.target;
 				var touch = def_config.is_mobile ? e.targetTouches[0] : e;
 				track_id = (def_config.is_mobile && touch) ? touch.identifier : null;
 				startx = touch[isVertical ? "clientY" : "clientX"];
 				starty = touch[isVertical ? "clientX" : "clientY"];
-				if (!def_config.is_mobile && is_stop_element(link_tag)) {
+				if (!def_config.is_mobile && stop_element.indexOf(e.target.tagName) !== -1) {
 					__(e);
 				}
 				move_direction = null;
@@ -1291,9 +1282,8 @@
 					touch_move(e);
 				});
 				is_move = false;
-				link_tag_event(is_move, e.target);
 			}
-			var edge = 0;
+
 			function touch_move(e) {
 				if (!is_press) {
 					return;
@@ -1331,7 +1321,7 @@
 					move_direction = Math.abs(dx) > Math.abs(dy) ? "main" : "cross";
 				}
 				if (!def_config.is_mobile || move_direction === "main") {
-					e.preventDefault();
+					__(e);
 				}
 
 				movex = x - startx - endx;
@@ -1389,25 +1379,24 @@
 				}
 				var offset_x = (Math.abs(movex) - index * (distance)) * edge;
 				animate(-(movex - offset_x), 0);
-
 			}
-			// 处理A标签的点击事件
-			function link_tag_event(e, _e) {
-				if (is_document(_e)) {
-					if (_e.tagName === "A") {
-						var tag_a = $(_e);
-						if (!e) {
-							tag_a.off("click", __);
-						} else {
-							tag_a.on("click", __);
-						}
-					}
+			// 处理A标签的点击事件：滑动(拖拽)时阻止跳转，仅普通点击时才允许跳转
+			function link_tag_event(e) {
+				if (!is_move) {
+					return;
+				}
+				var node = e.target;
+				while (node && node.nodeType === 1 && node.tagName !== "A") {
+					node = node.parentNode;
+				}
+				if (node && node.tagName === "A") {
+					e.preventDefault();
+					e.stopPropagation();
 				}
 			}
 			function touch_end(e) {
 				if (def_config.is_mobile && e.type === TOUCH_EVENT['up'] && track_id !== null && track_id !== undefined) {
-					// 多点触控：只有主触摸点抬起时才结束拖动
-					var _ended = false;
+					var _ended = false;// 多点触控：只有主触摸点抬起时才结束拖动
 					var _changed = e.changedTouches;
 					for (var _i = 0; _i < _changed.length; _i++) {
 						if (_changed[_i].identifier === track_id) {
@@ -1421,10 +1410,6 @@
 				}
 				track_id = null;
 				__(e);
-				var e_target = e.target;
-				if (e_target === link_tag) {
-					link_tag_event(is_move, e_target);
-				}
 				def_config.slide.removeClass("swiper-drab");
 				if (!isHover) {
 					play_slide(true);
@@ -1486,6 +1471,7 @@
 				} else {
 					rootEl.addClass("swiper-no-touch");
 				}
+				slider_el.on("click", link_tag_event);
 				set_postion();
 			}
 			__init__layout();
@@ -1497,21 +1483,21 @@
 				to: function () {
 					animate(index * distance, 0);
 				},
-				_next:function(){
+				_next: function () {
 					next();
 				},
-				_prev:function(){
+				_prev: function () {
 					prev();
 				},
-				_play_slide:function(){
-					play_slide(true,true);
+				_play_slide: function () {
+					play_slide(true, true);
 				},
-				slideTo:function(i){
-					if(isNumber(i) && i >= 0 && i < def_config.num){
+				slideTo: function (i) {
+					if (isNumber(i) && i >= 0 && i < def_config.num) {
 						i = parseInt(i);
-						animate(i * distance, def_config.duration, def_config.ease,function(){
-							 index=i;
-							 set_postion();
+						animate(i * distance, def_config.duration, def_config.ease, function () {
+							index = i;
+							set_postion();
 						});
 					}
 				}
@@ -1530,15 +1516,15 @@
 	}
 	return {
 		$: $,
-		ID_VERSION: ID_VERSION,
-		next:function() {
+		version: ID_VERSION,
+		next: function () {
 			inits._next();
 		},
-		prev:function() {
+		prev: function () {
 			inits._prev();
 		},
-		slideTo:function(i){
-			inits.slideTo(i-1);
+		slideTo: function (i) {
+			inits.slideTo(i - 1);
 		}
 	};
 });
