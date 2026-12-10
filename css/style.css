@@ -289,6 +289,7 @@ code {
 .color05 {
     background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
     color: #1a1a1a;
+
 }
 
 .swiper-items {
@@ -328,7 +329,7 @@ code {
 #swiper01 {
     width: 100%;
     min-height: 200px;
-    height: 204px;
+    height: 404px;
 }
 
 #swiper02 {
@@ -358,7 +359,7 @@ code {
 }
 
 #swiper12,
-#swiper13 {
+#swiper13 ,#swiper14{
     height: 320px;
 }
 
@@ -508,4 +509,14 @@ input {
     min-height: 34px;
     border-radius: 6px;
     border: 2px solid #10d6cf;
+}
+
+.title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    color: #ffffff;
+    background-color: #0f0f0fc5;
 }

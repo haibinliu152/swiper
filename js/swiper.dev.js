@@ -897,7 +897,7 @@
 			distance = isVertical ? def_config.height : def_config.width
 		}
 		setDistance();
-		var index = def_config.defaultIndex > def_config.num ? def_config.num - 1 : def_config.defaultIndex;
+		var index = def_config.defaultIndex > def_config.num - 1 ? def_config.num - 1 : def_config.defaultIndex < 0 ? 0 : def_config.defaultIndex;
 		function update_data() {// 更新数据
 			var _el = $(el);
 			var width = _el.css("width");
