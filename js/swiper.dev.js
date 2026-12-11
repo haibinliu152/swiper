@@ -767,6 +767,7 @@
 		console.error("找不到父容器", el);
 	} else {
 		var def_config = {
+			damping: undefined,
 			accelerate: false, //禁用硬件加速
 			direction: "horizontal", // 播放方向
 			ease: "ease", // 过渡动画
@@ -907,6 +908,13 @@
 			endx = isVertical ? index * def_config.height : index * def_config.width;
 			setDistance();
 		}
+		function get_damping(num){
+			if(num===undefined||num === NaN){
+				return 0.80;
+			}else if(isNumber(num) && (num<=100 && num>=0)){
+				return num * 0.01;
+			}
+		}
 		function init_swiper() {
 			var _target = {
 				index: 0,
@@ -932,6 +940,7 @@
 			var edge = 0;
 			var stop_element = ["A", "IMG", "TEXT", "BUTTON"];
 			var active_class_name = "swiper-slide-active";
+			var damping = get_damping(def_config.damping);
 			function __(e) {
 				if (e) {
 					e.stopPropagation();
@@ -1368,10 +1377,10 @@
 				} else {
 					index = compute_index(movex);
 					if (bound === 1) {
-						edge = -0.8;
+						edge = -damping;
 						index = def_config.num - 1;
 					} else if (bound === -1) {
-						edge = 0.8;
+						edge = damping;
 						index = 0;
 					} else {
 						edge = 0;

@@ -100,9 +100,12 @@
 					<h4># 垂直方向</h4>
 					<div class="base-layout">
 						<div class="col-1">
-							direction:"vertical"
-							<br>
-							改变为垂直方向的滚动, 默认为水平
+							direction:"vertical"<br>
+							改变为垂直方向的滚动, 默认为水平。</br>
+							damping:number 默认：80 范围 0-100。 <br>
+							阻尼系数：当滑块滑动到边界时，滑块拖动的速度会降低，使得拖拽抵抗越高。<br>
+							值越高，阻抗越大，<span class="has">当设置为100时，边界不可拖动</span><br>
+							<span class="has">当loop为true时，阻尼系数无效。</span>
 						</div>
 						<div class="col-2">
 							<div id="swiper02" class="swiper-container">
@@ -111,7 +114,7 @@
 									<div class="swiper-items color02">2</div>
 									<div class="swiper-items color03">3</div>
 									<div class="swiper-items color04">4</div>
-									<div class="swiper-items color05">5</div>
+									<div class="swiper-items color05">当前阻尼系数为98，更难拖拽</div>
 								</div>
 							</div>
 						</div>
@@ -472,7 +475,8 @@
 			},
 			swiper02: function (el) {
 				new SimSwiper(el, {
-					direction: "vertical"
+					direction: "vertical",
+					damping: 98
 				});
 				return this;
 			},
